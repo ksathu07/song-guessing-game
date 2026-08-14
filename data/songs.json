@@ -1,0 +1,537 @@
+{
+  "config": {
+    "levelCount": 100,
+    "optionsPerLevel": 6,
+    "modes": {
+      "audio": {
+        "label": "AUDIO", "icon": "🎧",
+        "difficulty": {
+          "easy":   { "clipStart": 7, "clipEnd": 5, "desc": "Hear a long-ish clip" },
+          "medium": { "clipStart": 4, "clipEnd": 3, "desc": "Hear a short clip" },
+          "hard":   { "clipStart": 2, "clipEnd": 1.2, "desc": "Hear a sliver of the song" }
+        }
+      },
+      "video": {
+        "label": "VIDEO", "icon": "📺",
+        "difficulty": {
+          "easy":   { "clipStart": 6, "clipEnd": 4, "desc": "Watch a 5-6 second clip" },
+          "medium": { "clipStart": 3, "clipEnd": 2, "desc": "Watch a 2-3 second clip" },
+          "hard":   { "clipStart": 1.8, "clipEnd": 1, "desc": "Catch a 1-2 second flash" }
+        }
+      },
+      "pictures": {
+        "label": "PICTURES", "icon": "🖼️",
+        "difficulty": {
+          "easy":   { "clipStart": 5, "clipEnd": 4, "count": 5, "desc": "Study 5 lyric pictures" },
+          "medium": { "clipStart": 4, "clipEnd": 3, "count": 4, "desc": "Study 4 lyric pictures" },
+          "hard":   { "clipStart": 3, "clipEnd": 2, "count": 3, "desc": "Study 3 lyric pictures" }
+        }
+      }
+    }
+  },
+
+  "catalog": [
+    {
+      "id": "kolaveri",
+      "title": "Why This Kolaveri Di",
+      "artist": "Dhanush & Anirudh",
+      "movie": "3",
+      "language": "Tamil",
+      "youtubeId": "YR12Z8f1Dh8",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["🌙", "🗣️", "🎸", "😤", "🕛"]
+    },
+    {
+      "id": "rowdy-baby",
+      "title": "Rowdy Baby",
+      "artist": "Yuvan Shankar Raja, Dhanush, Dhee",
+      "movie": "Maari 2",
+      "language": "Tamil",
+      "youtubeId": "x6Q7c9RyMzk",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["👶", "🎤", "💃", "🔥", "😎"]
+    },
+    {
+      "id": "vaathi-coming",
+      "title": "Vaathi Coming",
+      "artist": "Anirudh Ravichander, Gana Balachandar",
+      "movie": "Master",
+      "language": "Tamil",
+      "youtubeId": "AWgf-NwmuxY",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🕺", "🎉", "💪", "🎶", "👟"]
+    },
+    {
+      "id": "arabic-kuthu",
+      "title": "Arabic Kuthu",
+      "artist": "Anirudh Ravichander, Jonita Gandhi",
+      "movie": "Beast",
+      "language": "Tamil",
+      "youtubeId": "KUN5Uf9mObQ",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🐫", "🕺", "🔥", "🎤", "🥁"]
+    },
+    {
+      "id": "naa-ready",
+      "title": "Naa Ready",
+      "artist": "Anirudh Ravichander, Vijay, Asal Kolaar",
+      "movie": "Leo",
+      "language": "Tamil",
+      "youtubeId": "3wDiqlTNlfQ",
+      "difficulty": 3,
+      "enabled": true,
+      "emoji": ["🦁", "😎", "🎤", "💪", "🕶️"]
+    },
+    {
+      "id": "ennodu-nee",
+      "title": "Ennodu Nee Irundhaal",
+      "artist": "A.R. Rahman, Sid Sriram, Sunitha Sarathy",
+      "movie": "I",
+      "language": "Tamil",
+      "youtubeId": "GkJPENir4KA",
+      "difficulty": 4,
+      "enabled": true,
+      "emoji": ["🌙", "💞", "🎤", "🌊", "🕊️"]
+    },
+    {
+      "id": "mersalayitten",
+      "title": "Mersalayitten",
+      "artist": "Anirudh Ravichander, Jonita Gandhi",
+      "movie": "I",
+      "language": "Tamil",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["⚡", "💃", "🎤", "✨", "🕺"]
+    },
+    {
+      "id": "kadhal-psycho",
+      "title": "Kadhal Psycho",
+      "artist": "Anirudh Ravichander",
+      "movie": "Maanaadu",
+      "language": "Tamil",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["💞", "😜", "🎶", "🔥", "🕺"]
+    },
+    {
+      "id": "yaanji",
+      "title": "Yaanji",
+      "artist": "Anirudh Ravichander",
+      "movie": "Vikram Vedha",
+      "language": "Tamil",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🌹", "💞", "🎤", "🌙", "💔"]
+    },
+    {
+      "id": "neruppu-da",
+      "title": "Neruppu Da",
+      "artist": "Anirudh Ravichander",
+      "movie": "Master",
+      "language": "Tamil",
+      "difficulty": 4,
+      "enabled": true,
+      "emoji": ["🔥", "💪", "🥊", "🎤", "⚡"]
+    },
+    {
+      "id": "ilamai-thirumbudhe",
+      "title": "Ilamai Thirumbudhe",
+      "artist": "Anirudh Ravichander",
+      "movie": "Petta",
+      "language": "Tamil",
+      "difficulty": 3,
+      "enabled": true,
+      "emoji": ["🕺", "🎉", "😎", "💃", "🎶"]
+    },
+    {
+      "id": "marana-mass",
+      "title": "Marana Mass",
+      "artist": "Anirudh Ravichander",
+      "movie": "Petta",
+      "language": "Tamil",
+      "difficulty": 4,
+      "enabled": true,
+      "emoji": ["💥", "🕺", "🔥", "🎤", "🥁"]
+    },
+    {
+      "id": "kannazhaga",
+      "title": "Kannazhaga",
+      "artist": "Anirudh Ravichander",
+      "movie": "3",
+      "language": "Tamil",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["💞", "🌙", "🕯️", "🎤", "💧"]
+    },
+    {
+      "id": "thalli-pogathey",
+      "title": "Thalli Pogathey",
+      "artist": "A.R. Rahman, Sid Sriram",
+      "movie": "Achcham Yenbadhu Madamaiyada",
+      "language": "Tamil",
+      "difficulty": 3,
+      "enabled": true,
+      "emoji": ["🌅", "🏍️", "💞", "🛣️", "🎸"]
+    },
+    {
+      "id": "otha-sollaala",
+      "title": "Otha Sollaala",
+      "artist": "G.V. Prakash Kumar",
+      "movie": "Aadukalam",
+      "language": "Tamil",
+      "difficulty": 3,
+      "enabled": true,
+      "emoji": ["🔥", "🥊", "🎤", "😤", "🐓"]
+    },
+    {
+      "id": "so-baby",
+      "title": "So Baby",
+      "artist": "Anirudh Ravichander, Anthony Daasan",
+      "movie": "Doctor",
+      "language": "Tamil",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🕺", "😎", "🎶", "💃", "🍷"]
+    },
+    {
+      "id": "jalabulajangu",
+      "title": "Jalabulajangu",
+      "artist": "Anirudh Ravichander",
+      "movie": "Don",
+      "language": "Tamil",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🎒", "🕺", "📚", "😎", "🎉"]
+    },
+    {
+      "id": "verithanam",
+      "title": "Verithanam",
+      "artist": "Vijay, Anirudh Ravichander",
+      "movie": "Bigil",
+      "language": "Tamil",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["🏈", "💪", "🔥", "⚡", "🥇"]
+    },
+    {
+      "id": "enjoy-enjaami",
+      "title": "Enjoy Enjaami",
+      "artist": "Dhee, Arivu, Santhosh Narayanan",
+      "movie": "Single",
+      "language": "Tamil",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🌾", "🌍", "🕺", "🎶", "✨"]
+    },
+    {
+      "id": "meesaya-murukku",
+      "title": "Meesaya Murukku",
+      "artist": "Hip Hop Tamizha",
+      "movie": "Meesaya Murukku",
+      "language": "Tamil",
+      "difficulty": 3,
+      "enabled": true,
+      "emoji": ["🧔", "🎤", "🚶", "😎", "🎵"]
+    },
+
+    {
+      "id": "tum-hi-ho",
+      "title": "Tum Hi Ho",
+      "artist": "Arijit Singh",
+      "movie": "Aashiqui 2",
+      "language": "Hindi",
+      "youtubeId": "WWZxDA81JFk",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["🌹", "💞", "❤️", "🌙", "🕯️"]
+    },
+    {
+      "id": "kesariya",
+      "title": "Kesariya",
+      "artist": "Arijit Singh",
+      "movie": "Brahmastra",
+      "language": "Hindi",
+      "youtubeId": "BddP6PYo2gs",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["🧡", "🌼", "❤️", "🪔", "✨"]
+    },
+    {
+      "id": "channa-mereya",
+      "title": "Channa Mereya",
+      "artist": "Arijit Singh",
+      "movie": "Ae Dil Hai Mushkil",
+      "language": "Hindi",
+      "youtubeId": "284Ov7ysmfA",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["💔", "🌙", "🥀", "🖤", "🕯️"]
+    },
+    {
+      "id": "gerua",
+      "title": "Gerua",
+      "artist": "Arijit Singh & Antara Mitra",
+      "movie": "Dilwale",
+      "language": "Hindi",
+      "youtubeId": "AEIVhBS6baE",
+      "difficulty": 3,
+      "enabled": true,
+      "emoji": ["🧡", "🏔️", "❤️", "❄️", "✈️"]
+    },
+    {
+      "id": "tum-se-hi",
+      "title": "Tum Se Hi",
+      "artist": "Mohit Chauhan",
+      "movie": "Jab We Met",
+      "language": "Hindi",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["🌧️", "☔", "💞", "🚂", "🌌"]
+    },
+    {
+      "id": "kabira",
+      "title": "Kabira",
+      "artist": "Arijit Singh",
+      "movie": "Yeh Jawaani Hai Deewani",
+      "language": "Hindi",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🏔️", "💞", "🎒", "🌄", "🍃"]
+    },
+    {
+      "id": "phir-le-aya-dil",
+      "title": "Phir Le Aya Dil",
+      "artist": "Arijit Singh",
+      "movie": "Barfi!",
+      "language": "Hindi",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["💞", "🎼", "🌌", "🎻", "🫧"]
+    },
+    {
+      "id": "galliyan",
+      "title": "Galliyan",
+      "artist": "Ankit Tiwari",
+      "movie": "Ek Villain",
+      "language": "Hindi",
+      "difficulty": 3,
+      "enabled": true,
+      "emoji": ["🌃", "💔", "🌑", "🚬", "😔"]
+    },
+    {
+      "id": "badtameez-dil",
+      "title": "Badtameez Dil",
+      "artist": "Benny Dayal",
+      "movie": "Yeh Jawaani Hai Deewani",
+      "language": "Hindi",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["🕺", "🎉", "😜", "🥳", "🎶"]
+    },
+
+    {
+      "id": "naatu-naatu",
+      "title": "Naatu Naatu",
+      "artist": "Rahul Sipligunj & Kaala Bhairava",
+      "movie": "RRR",
+      "language": "Telugu",
+      "youtubeId": "4_eEgJhsBMo",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["🕺", "💃", "🎤", "🏆", "🥁"]
+    },
+    {
+      "id": "butta-bomma",
+      "title": "Butta Bomma",
+      "artist": "Armaan Malik",
+      "movie": "Ala Vaikunthapurramuloo",
+      "language": "Telugu",
+      "youtubeId": "2mDCVzruYzQ",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["🪆", "💖", "🌼", "🦋", "🎀"]
+    },
+    {
+      "id": "srivalli",
+      "title": "Srivalli",
+      "artist": "Sid Sriram",
+      "movie": "Pushpa: The Rise",
+      "language": "Telugu",
+      "youtubeId": "DVbcScsMUxk",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🌾", "🌹", "💕", "🌙", "🐄"]
+    },
+    {
+      "id": "saami-saami",
+      "title": "Saami Saami",
+      "artist": "Mounika Yadav",
+      "movie": "Pushpa: The Rise",
+      "language": "Telugu",
+      "youtubeId": "-ZAnN6groJw",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["💃", "🔥", "🎪", "🎶", "👗"]
+    },
+    {
+      "id": "oo-antava",
+      "title": "Oo Antava Oo Oo Antava",
+      "artist": "Indravathi Chauhan",
+      "movie": "Pushpa: The Rise",
+      "language": "Telugu",
+      "youtubeId": "x5OfM36VAHI",
+      "difficulty": 3,
+      "enabled": true,
+      "emoji": ["💃", "👀", "😉", "🎵", "💫"]
+    },
+    {
+      "id": "samajavaragamana",
+      "title": "Samajavaragamana",
+      "artist": "Sid Sriram",
+      "movie": "Ala Vaikunthapurramuloo",
+      "language": "Telugu",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["💞", "🌙", "🎸", "🌟", "🪷"]
+    },
+    {
+      "id": "vachinde",
+      "title": "Vachinde",
+      "artist": "Sid Sriram",
+      "movie": "Fidaa",
+      "language": "Telugu",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🌾", "💞", "🪁", "🌻", "🚲"]
+    },
+    {
+      "id": "inthandham",
+      "title": "Inthandham",
+      "artist": "S.P. Charan",
+      "movie": "Sita Ramam",
+      "language": "Telugu",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["💌", "🌹", "💞", "🌙", "📜"]
+    },
+    {
+      "id": "sarileru-nekevaru",
+      "title": "Sarileru Neekevvaru",
+      "artist": "Devi Sri Prasad, M. M. Manasi",
+      "movie": "Sarileru Neekevvaru",
+      "language": "Telugu",
+      "difficulty": 3,
+      "enabled": true,
+      "emoji": ["💪", "🕺", "🔥", "🎤", "🏋️"]
+    },
+
+    {
+      "id": "shape-of-you",
+      "title": "Shape of You",
+      "artist": "Ed Sheeran",
+      "movie": "Hollywood Single",
+      "language": "English",
+      "youtubeId": "JGwWNGJdvx8",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["🏋️", "🍸", "💞", "🕺", "🎤"]
+    },
+    {
+      "id": "despacito",
+      "title": "Despacito",
+      "artist": "Luis Fonsi ft. Daddy Yankee",
+      "movie": "Hollywood Single",
+      "language": "English",
+      "youtubeId": "kJQP7kiw5Fk",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🏖️", "🌴", "💃", "🎸", "🌞"]
+    },
+    {
+      "id": "believer",
+      "title": "Believer",
+      "artist": "Imagine Dragons",
+      "movie": "Hollywood Single",
+      "language": "English",
+      "youtubeId": "7wtfhZwyrcc",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🦁", "💪", "🔥", "🥊", "🎸"]
+    },
+    {
+      "id": "taki-taki",
+      "title": "Taki Taki",
+      "artist": "DJ Snake ft. Selena Gomez, Ozuna, Cardi B",
+      "movie": "Hollywood Single",
+      "language": "English",
+      "youtubeId": "ixkoVwKQaJg",
+      "difficulty": 3,
+      "enabled": true,
+      "emoji": ["🔥", "👯", "🥁", "🌃", "🎧"]
+    },
+    {
+      "id": "uptown-funk",
+      "title": "Uptown Funk",
+      "artist": "Mark Ronson ft. Bruno Mars",
+      "movie": "Hollywood Single",
+      "language": "English",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["🕺", "🎸", "💃", "🎷", "🔥"]
+    },
+    {
+      "id": "blinding-lights",
+      "title": "Blinding Lights",
+      "artist": "The Weeknd",
+      "movie": "Hollywood Single",
+      "language": "English",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🚗", "🌃", "💫", "🎶", "🕶️"]
+    },
+    {
+      "id": "counting-stars",
+      "title": "Counting Stars",
+      "artist": "OneRepublic",
+      "movie": "Hollywood Single",
+      "language": "English",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["⭐", "🌙", "🎸", "💫", "🕺"]
+    },
+    {
+      "id": "perfect",
+      "title": "Perfect",
+      "artist": "Ed Sheeran",
+      "movie": "Hollywood Single",
+      "language": "English",
+      "difficulty": 1,
+      "enabled": true,
+      "emoji": ["💞", "💍", "🌹", "🌙", "🕯️"]
+    },
+    {
+      "id": "memories",
+      "title": "Memories",
+      "artist": "Maroon 5",
+      "movie": "Hollywood Single",
+      "language": "English",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🍻", "📸", "💛", "🕰️", "🎤"]
+    },
+    {
+      "id": "levitating",
+      "title": "Levitating",
+      "artist": "Dua Lipa",
+      "movie": "Hollywood Single",
+      "language": "English",
+      "difficulty": 2,
+      "enabled": true,
+      "emoji": ["🛸", "✨", "💃", "🌌", "🎧"]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess The Song</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app" class="app-container">
+
+        <!-- ============ LOGIN SCREEN ============ -->
+        <section id="screen-login" class="screen center-screen">
+            <div class="auth-card">
+                <h1 class="game-logo">🎵 GUESS<span>THE SONG</span></h1>
+                <p class="tagline">Play the clip • Find the hit • Level up</p>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">LOGIN</button>
+                    <button class="auth-tab" data-tab="register">REGISTER</button>
+                </div>
+
+                <form id="form-login" class="auth-form">
+                    <input type="text" id="auth-name" placeholder="Player name" autocomplete="off" required>
+                    <input type="password" id="auth-pass" placeholder="Password (min 6 chars)" autocomplete="off" required>
+                    <div id="auth-error" class="auth-error hidden"></div>
+                    <button type="submit" id="btn-auth-submit" class="btn btn-primary btn-full">LOGIN</button>
+                </form>
+
+                <p class="auth-hint">Your progress (all 3 modes × 100 levels) is saved to your account — resume from where you left off.</p>
+            </div>
+        </section>
+
+        <!-- ============ HOME SCREEN ============ -->
+        <section id="screen-home" class="screen hidden">
+            <header id="app-header" class="app-header">
+                <div class="header-left">
+                    <span id="player-welcome" class="player-welcome">Player</span>
+                    <span id="player-badge" class="player-badge">Rookie 🐣</span>
+                </div>
+                <div class="header-title"><h1>GUESS<span>THE SONG</span></h1></div>
+                <div class="header-right">
+                    <button id="btn-help" class="icon-btn" aria-label="How to play">❓</button>
+                    <button id="btn-logout" class="icon-btn" aria-label="Logout">⏻</button>
+                </div>
+            </header>
+
+            <main class="screen-content">
+                <div id="home-stats" class="stats-strip">
+                    <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">Levels done</span></div>
+                    <div class="stat"><span class="stat-num" id="stat-title">0</span><span class="stat-label">Songs found</span></div>
+                    <div class="stat"><span class="stat-num" id="stat-streak">0</span><span class="stat-label">Best streak</span></div>
+                </div>
+
+                <h2 class="section-heading">CHOOSE A MODE</h2>
+                <div class="mode-card-container">
+                    <button class="mode-card" data-mode="audio">
+                        <span class="mode-icon">🎧</span>
+                        <span class="mode-name">AUDIO MODE</span>
+                        <span class="mode-desc">Listen to a clip and find the song</span>
+                        <span class="mode-levels" id="lv-audio">0 / 100</span>
+                    </button>
+                    <button class="mode-card" data-mode="video">
+                        <span class="mode-icon">📺</span>
+                        <span class="mode-name">VIDEO MODE</span>
+                        <span class="mode-desc">Watch a clip and find the song</span>
+                        <span class="mode-levels" id="lv-video">0 / 100</span>
+                    </button>
+                    <button class="mode-card" data-mode="pictures">
+                        <span class="mode-icon">🖼️</span>
+                        <span class="mode-name">PICTURE MODE</span>
+                        <span class="mode-desc">See lyric pictures & find the song</span>
+                        <span class="mode-levels" id="lv-pictures">0 / 100</span>
+                    </button>
+                </div>
+
+                <h2 class="section-head">YOUR LEVELS</h2>
+                <div id="home-progress" class="home-progress-bars"></div>
+            </main>
+        </section>
+
+        <!-- ============ MODE / LEVEL SELECT SCREEN ============ -->
+        <section id="screen-levels" class="screen hidden">
+            <header class="app-header sub">
+                <button id="btn-back-home" class="icon-btn" aria-label="Back">←</button>
+                <div class="header-title" id="levels-title">AUDIO MODE</div>
+                <div class="header-right"><span id="levels-progress" class="levels-progress">0/100</span></div>
+            </header>
+
+            <main class="screen-content">
+                <div class="lang-tabs" id="lang-tabs"></div>
+
+                <div class="tier-tabs" id="tier-tabs">
+                    <button class="tier-tab active" data-tier="easy">Easy</button>
+                    <button class="tier-tab" data-tier="medium">Medium</button>
+                    <button class="tier-tab" data-tier="hard">Hard</button>
+                </div>
+
+                <p class="tier-desc" id="tier-desc"></p>
+
+                <div id="level-grid" class="level-grid"></div>
+            </main>
+        </section>
+
+        <!-- ============ GAME SCREEN ============ -->
+        <section id="screen-game" class="screen hidden">
+            <header class="app-header app">
+                <button id="btn-back-levels" class="icon-btn" aria-label="Back">←</button>
+                <div class="header-title" id="game-heading">LEVEL 1</div>
+                <div class="header-right"><span id="game-tier-label" class="levels-progress"></span></div>
+            </header>
+
+            <main class="screen-content game-content">
+                <div class="game-stage" id="game-stage">
+                    <!-- Media area filled by JS: audio player, video player, or pictures -->
+                </div>
+
+                <div class="lives-row" id="lives-row"></div>
+
+                <div class="options-grid" id="options-grid"></div>
+
+                <button id="btn-submit" class="btn btn-primary btn-full hidden">SUBMIT ANSWER</button>
+            </main>
+        </section>
+
+    </div>
+
+    <!-- ============ RESULT MODAL ============ -->
+    <div id="result-modal" class="modal-backdrop hidden">
+        <div class="modal-content">
+            <button id="btn-close-result" class="modal-close">&times;</button>
+            <h2 id="result-title">CORRECT! ✅</h2>
+            <p id="result-subtitle">Song found on first try!</p>
+            <div class="song-card">
+                <div class="song-info">
+                    <h3 id="result-song-title">Song Title</h3>
+                    <p id="result-artist-name">Artist Name</p>
+                    <p id="result-song-lang">Language</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-next-level" class="btn btn-primary btn-full">NEXT LEVEL →</button>
+                <button id="btn-retry-level" class="btn btn-secondary btn-full hidden">RETRY</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="help-modal" class="modal-backdrop hidden">
+        <div class="modal-content">
+            <button id="btn-close-help" class="modal-close">&times;</button>
+            <h2>HOW TO PLAY</h2>
+            <ul class="help-list">
+                <li>Each mode plays a <b>clip</b> (audio / video / lyric pictures).</li>
+                <li>Pick the correct song from <b>6 options</b>. Wrong picks cost a life (3 lives).</li>
+                <li>There are <b>3 difficulties</b> — Easy, Medium, Hard.</li>
+                <li>Each difficulty has <b>100 levels</b> that get progressively harder.</li>
+                <li>Finish a level to unlock the next. Progress auto-saves to your account.</li>
+            </ul>
+        </div>
+    </div>
+
+    <audio id="audio-player"></audio>
+
+    <!-- YouTube embed container (created by script.js on demand) -->
+    <div id="yt-hidden" class="yt-hidden" aria-hidden="true"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin · Guess The Song</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        body { padding: 24px; }
+        .admin-wrap { max-width: 900px; margin: 0 auto; }
+        h1 { margin-bottom: 20px; }
+        .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .panel { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+        .panel h2 { font-size: 14px; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 14px; }
+        .form-row { display: grid; gap: 6px; margin-bottom: 12px; }
+        .form-row label { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+        .form-row input, .form-row select, .form-row textarea {
+            background: var(--bg); border: 1px solid var(--border); color: #fff;
+            border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit;
+        }
+        textarea { resize: vertical; min-height: 70px; }
+        .song-list { max-height: 420px; overflow-y: auto; display: grid; gap: 8px; }
+        .song-row { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .song-row .t { font-weight: 700; font-size: 14px; }
+        .song-row .sub { font-size: 11px; color: var(--muted); }
+        .tag { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
+        .tag.on { background: rgba(29,185,84,.15); color: var(--accent); }
+        .tag.off { background: rgba(229,72,77,.15); color: var(--danger); }
+        .btn-sm { padding: 8px 14px; font-size: 12px; }
+        #status { margin-top: 14px; font-size: 12px; color: var(--accent); font-weight: 600; min-height: 18px; }
+        .full-screen { display: block; width: 100%; margin: 8px 0 16px; }
+    </style>
+</head>
+<body>
+<div class="admin-wrap">
+    <button id="btn-back-admin" class="icon-btn" aria-label="Back">←</button>
+    <h1>🎛️ <span style="color:var(--accent)">ADMIN</span> — Song Manager</h1>
+
+    <div class="admin-grid">
+
+        <!-- NEW SONG FORM -->
+        <div class="panel">
+            <h2>ADD / EDIT SONG</h2>
+            <form id="song-form">
+                <input type="hidden" id="f-id-updating">
+                <div class="form-row"><label>Song ID (slug)</label><input id="f-id" placeholder="e.g. believer"></div>
+                <div class="form-row"><label>Title</label><input id="f-title" placeholder="e.g. Believer" required></div>
+                <div class="form-row"><label>Artist</label><input id="f-artist" placeholder="e.g. Imagine Dragons" required></div>
+                <div class="form-row"><label>Language</label><input id="f-lang" placeholder="English / Tamil / Hindi / Telugu" required></div>
+                <div class="form-row"><label>Melody preset (optional, synthesizes demo sound)</label>
+                    <select id="f-melody">
+                        <option value="">— none (use real audio) —</option>
+                        <option>twinkle</option><option>birthday</option><option>jingle</option>
+                        <option>london</option><option>row</option><option>mary</option>
+                        <option>ode</option><option>fur</option><option>canon</option>
+                    </select>
+                </div>
+                <div class="form-row"><label>YouTube video ID (plays real song clip — no file needed)</label>
+                    <input id="f-youtube" placeholder="e.g. 7wtfhZwyrcc (from youtu.be/... or watch?v=...)"></div>
+                <div class="form-row"><label>Audio file (path or URL, optional if YouTube set)</label><input id="f-audio" placeholder="assets/audio/believer.mp3"></div>
+                <div class="form-row"><label>Video file (path or URL)</label><input id="f-video" placeholder="assets/video/believer.mp4"></div>
+                <div class="form-row"><label>Picture hints (comma separated: file paths or emoji)</label>
+                    <textarea id="f-emoji" placeholder="assets/images/believer_1.png, assets/images/believer_2.png  or  I , ❤️, 👉"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">SAVE SONG</button>
+            </form>
+            <div id="status"></div>
+        </div>
+
+        <!-- SONG LIST -->
+        <div class="panel">
+            <h2>SONGS IN CATALOG</h2>
+            <button id="btn-export" class="btn btn-secondary btn-sm">⬇ Export songs.json</button>
+            <div id="song-list" class="song-list"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ---------------------------------------------------------------------------
+   ADMIN: edits should be persisted server-side (Firebase/Firestore) in the real
+   deployment. For now this stub loads data/songs.json, edits in memory, and
+   exports an updated JSON file you can download and save back.
+--------------------------------------------------------------------------- */
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+let SONGS = [];
+async function init() {
+    try { const r = await fetch("../data/songs.json"); SONGS = (await r.json()).catalog || []; }
+    catch (e) { SONGS = []; }
+    render();
+}
+function render() {
+    const list = $("song-list"); list.innerHTML = "";
+    SONGS.forEach(s => {
+        const row = document.createElement("div"); row.className = "song-row";
+        const plays = !!(s.audio || s.video || s.melody || s.youtubeId);
+        row.innerHTML = `
+            <div>
+                <div class="t">${esc(s.title)} <span class="tag ${s.enabled ? "on" : "off"}">${s.enabled ? "ON" : "OFF"}</span></div>
+                <div class="sub">${esc(s.artist)} · ${esc(s.language)} · ${plays ? "has media" : "no media"}</div>
+            </div>
+            <div style="display:flex;gap:6px">
+                <button class="btn btn-secondary" data-act="edit" data-id="${s.id}">Edit</button>
+                <button class="btn btn-secondary" data-act="toggle" data-id="${s.id}">${s.enabled ? "Disable" : "Enable"}</button>
+            </div>`;
+        list.appendChild(row);
+    });
+    list.querySelectorAll("button").forEach(b => b.addEventListener("click", onAction));
+}
+function onAction(e) {
+    const btn = e.currentTarget;
+    const song = SONGS.find(s => s.id === btn.dataset.id);
+    if (btn.dataset.act === "toggle") { song.enabled = !song.enabled; render(); }
+    else if (btn.dataset.act === "edit") fillForm(song);
+}
+function fillForm(s) {
+    $("f-id-updating").value = s.id;
+    $("f-id").value = s.id;
+    $("f-title").value = s.title || "";
+    $("f-artist").value = s.artist || "";
+    $("f-lang").value = s.language || "";
+    $("f-melody").value = s.melody || "";
+    $("f-youtube").value = s.youtubeId || "";
+    $("f-audio").value = s.audio || "";
+    $("f-video").value = s.video || "";
+    $("f-emoji").value = (s.emoji && s.emoji.join(", ")) || (s.images ? s.images.join(", ") : "");
+}
+function esc(s) { const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
+
+$("song-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const existing = SONGS.findIndex(s => s.id === $("f-id").value.toLowerCase().trim().replace(/\s+/g, "-"));
+    const song = {
+        id: $("f-id").value.toLowerCase().trim().replace(/\s+/g, "-"),
+        title: $("f-title").value.trim(),
+        artist: $("f-artist").value.trim(),
+        language: $("f-lang").value.trim(),
+        enabled: true
+    };
+    const melody = $("f-melody").value;
+    if (melody) song.melody = melody;
+    const youtube = $("f-youtube").value.trim();
+    if (youtube) song.youtubeId = youtube;
+    const audio = $("f-audio").value.trim(); if (audio) song.audio = audio;
+    const video = $("f-video").value.trim(); if (video) song.video = video;
+    const emojis = $("f-emoji").value.split(",").map(x => x.trim()).filter(Boolean);
+    if (emojis.length) song.emoji = emojis;
+    $("status").textContent = song.title + " saved in memory.";
+    if (existing) SONGS[existing] = song; else SONGS.push(song);
+    render();
+});
+
+$("btn-export").addEventListener("click", () => {
+    const out = { catalog: SONGS };
+    const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "songs.json";
+    a.click();
+});
+
+render();
+</script>
+</body>
+</html>
